@@ -32,6 +32,9 @@ const TOPIC_META: Record<string, { emoji: string; label: string; color: string; 
   enfants:       { emoji: "👶", label: "Pour ses enfants", color: "#ec4899", bg: "rgba(236,72,153,0.12)" },
   marche:        { emoji: "🏪", label: "Marché",          color: "#d97706", bg: "rgba(217,119,6,0.12)" },
   vendredi:      { emoji: "📅", label: "Vendredi",        color: "#16a34a", bg: "rgba(22,163,74,0.12)" },
+  prophetes:     { emoji: "🌙", label: "Duas des prophètes", color: "#a78bfa", bg: "rgba(167,139,250,0.12)" },
+  besoin:        { emoji: "🚪", label: "Portes fermées / besoin", color: "#f59e0b", bg: "rgba(245,158,11,0.12)" },
+  videos:        { emoji: "🎬", label: "Duas des vidéos", color: "#14b8a6", bg: "rgba(20,184,166,0.12)" },
   occasions:     { emoji: "⭐", label: "Occasions",       color: "#eab308", bg: "rgba(234,179,8,0.12)" },
 };
 const FALLBACK = { emoji: "🤲", label: "Autre", color: "#6b7280", bg: "rgba(107,114,128,0.12)" };

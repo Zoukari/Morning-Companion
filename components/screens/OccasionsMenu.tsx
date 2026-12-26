@@ -2,7 +2,7 @@
 import React, { useMemo, useState } from "react";
 import { ChevronLeft, Search } from "lucide-react";
 import { DuaEntry } from "@/lib/data";
-import { ALL_DUAS, entryToItem } from "@/lib/mesduas";
+import { ALL_DUAS, entryToItem, MES_LOCKED_IDS } from "@/lib/mesduas";
 import AdhkarAccordion from "../AdhkarAccordion";
 
 const TOPIC_META: Record<string, { emoji: string; label: string }> = {
@@ -58,7 +58,7 @@ export default function OccasionsMenu({ onExit, favIds, onToggleFav }: { onExit:
         title={m.label} subtitle={`${list.length} dua${list.length > 1 ? "s" : ""}`} accent="#c2603a" icon={<span style={{ fontSize: 20 }}>{m.emoji}</span>}
         items={list.map(entryToItem)} counts={counts}
         onCount={(id, n) => setCounts(c => ({ ...c, [id]: n }))}
-        favIds={favIds} onToggleFav={onToggleFav}
+        favIds={favIds} lockedIds={MES_LOCKED_IDS} onToggleFav={onToggleFav}
         onExit={() => setTopic(null)} soundOn={false}
       />
     );

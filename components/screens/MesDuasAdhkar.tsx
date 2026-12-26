@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { DayData } from "@/lib/types";
 import { MES_DUAS } from "@/lib/data";
-import { MES_ITEMS, DUA_BY_ID, entryToItem } from "@/lib/mesduas";
+import { MES_CATEGORIES, DUA_BY_ID, entryToItem } from "@/lib/mesduas";
 import AdhkarAccordion from "../AdhkarAccordion";
 
 export default function MesDuasAdhkar({
@@ -21,8 +21,8 @@ export default function MesDuasAdhkar({
   const counts = day.mesDuasRepCounts || {};
   const favItems = favIds.map(id => DUA_BY_ID[id]).filter(Boolean).map(entryToItem);
   const cats = [
-    { id: "quotidien", emoji: "🤲", title: "Mes duas du quotidien", desc: "Mon enchaînement personnel", items: MES_ITEMS },
-    { id: "choisies", emoji: "⭐", title: "Mes duas choisies", desc: "Celles que j'ajoute depuis « Duas occasionnelles »", items: favItems },
+    ...MES_CATEGORIES,
+    ...(favItems.length ? [{ id: "choisies", emoji: "⭐", title: "Mes duas ajoutées", desc: "Celles que j'ai choisies dans « Duas occasionnelles »", items: favItems }] : []),
   ];
   const cat = cats.find(c => c.id === catId) || null;
 
@@ -45,14 +45,14 @@ export default function MesDuasAdhkar({
     );
   }
 
-  const total = MES_ITEMS.length + favItems.length;
+  const total = cats.reduce((n, c) => n + c.items.length, 0);
   return (
     <div className="mc-fade-in" style={{ minHeight: "100vh", paddingBottom: 70 }}>
       <div className="acc-head">
         <button onClick={onExit} className="acc-back mc-btn" aria-label="Retour"><ChevronLeft size={22} /></button>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div className="acc-title">Mes duas</div>
-          <div className="acc-sub">{total} duas</div>
+          <div className="acc-sub">{total} duas · {cats.length} catégories</div>
         </div>
         <div className="acc-icon" style={{ fontSize: 20 }}>💛</div>
       </div>

@@ -132,7 +132,7 @@ export const PERSONAL_ENTRIES: DuaEntry[] = MES_DUAS.flatMap(i => {
 export function entryToItem(d: DuaEntry): AdhkarItem {
   const parts = (d.when ?? "").split(" · ");
   const title = parts[0] || "Invocation";
-  const situation = SIT[d.id] ?? (parts.length > 1 ? parts.slice(1).join(" · ") : `Quand : ${title.charAt(0).toLowerCase()}${title.slice(1)}`);
+  const situation = SIT[d.id] ?? (parts.length > 1 ? parts.slice(1).join(" · ") : title);
   const reps = d.times && d.times > 0 ? d.times : 1;
   return {
     id: d.id, title, arabic: d.arabic, repetitions: reps, isCounter: reps >= 10,
@@ -177,3 +177,6 @@ export const ALL_DUAS: DuaEntry[] = [
   ...PERSONAL_ENTRIES,
 ];
 export const DUA_BY_ID: Record<string, DuaEntry> = Object.fromEntries(ALL_DUAS.map(d => [d.id, d]));
+
+/** ids déjà dans « Mes duas » (catégories) — y compris les copies perso rangées dans les rubriques */
+export const MES_LOCKED_IDS: string[] = [...ALL_MES_IDS, ...PERSONAL_ENTRIES.map(e => e.id)];

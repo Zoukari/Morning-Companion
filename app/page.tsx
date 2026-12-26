@@ -193,6 +193,13 @@ export default function Page() {
     else setScreen("dashboard");
   };
 
+  const toggleFav = (id: string) =>
+    setApp(a => {
+      if (!a) return a;
+      const cur = a.favDuas || [];
+      return { ...a, favDuas: cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id] };
+    });
+
   switch (screen) {
     case "home":
       return <Home app={app} day={day} now={now} onStart={handleStart}
@@ -221,9 +228,9 @@ export default function Page() {
       return <TravelAdhkar day={day} setDay={setDay} soundOn={app.settings.soundCounter}
         onDone={() => setScreen("home")} onExit={() => setScreen("home")} />;
     case "occasionsMenu":
-      return <OccasionsMenu onExit={() => setScreen("home")} />;
+      return <OccasionsMenu favIds={app.favDuas || []} onToggleFav={toggleFav} onExit={() => setScreen("home")} />;
     case "mesDuas":
-      return <MesDuasAdhkar day={day} setDay={setDay} soundOn={app.settings.soundCounter}
+      return <MesDuasAdhkar favIds={app.favDuas || []} onToggleFav={toggleFav} day={day} setDay={setDay} soundOn={app.settings.soundCounter}
         onDone={() => setScreen("home")} onExit={() => setScreen("home")} />;
     case "adhkarComplete":
       return <AdhkarComplete onContinue={() => setScreen("routine")} />;

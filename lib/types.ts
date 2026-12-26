@@ -47,6 +47,7 @@ export type AppData = {
   lastLevelDate: string | null;
   settings: Settings;
   days: Record<string, DayData>;
+  favDuas?: string[];
 };
 
 export const todayKey = () => new Date().toISOString().slice(0, 10);

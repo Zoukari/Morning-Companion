@@ -127,13 +127,12 @@ export const PERSONAL_ENTRIES: DuaEntry[] = MES_DUAS.flatMap(i => {
   }));
 });
 
-export const ALL_DUAS: DuaEntry[] = [...DUA_COLLECTION, ...PERSONAL_ENTRIES];
 
 /** DuaEntry → ligne du lecteur */
 export function entryToItem(d: DuaEntry): AdhkarItem {
   const parts = (d.when ?? "").split(" · ");
   const title = parts[0] || "Invocation";
-  const situation = SIT[d.id] ?? (parts.length > 1 ? parts.slice(1).join(" · ") : undefined);
+  const situation = SIT[d.id] ?? (parts.length > 1 ? parts.slice(1).join(" · ") : `Quand : ${title.charAt(0).toLowerCase()}${title.slice(1)}`);
   const reps = d.times && d.times > 0 ? d.times : 1;
   return {
     id: d.id, title, arabic: d.arabic, repetitions: reps, isCounter: reps >= 10,
@@ -163,3 +162,18 @@ export const MES_CATEGORIES: MesCategory[] = [
 ];
 
 export const ALL_MES_IDS = MES_CATEGORIES.flatMap(c => c.items.map(i => i.id));
+
+// Les duas des vidéos rejoignent les rubriques de « Duas occasionnelles » (plus de rubrique « vidéos »).
+const CAT_TOPIC: Record<string, string> = {
+  maman: "parents", prophetes: "prophetes", besoin: "besoin", rizq: "rizq", protection: "protection",
+  coeur: "tristesse", foi: "foi", guidance: "connaissance", mariage: "mariage", maison: "maison",
+  pardon: "istighfar", dhikr: "dhikr",
+};
+const topicOf: Record<string, string> = {};
+for (const c of MES_CATEGORIES) if (CAT_TOPIC[c.id]) for (const i of c.items) topicOf[i.id] = CAT_TOPIC[c.id];
+
+export const ALL_DUAS: DuaEntry[] = [
+  ...DUA_COLLECTION.map(d => (d.topic === "videos" && topicOf[d.id] ? { ...d, topic: topicOf[d.id] } : d)),
+  ...PERSONAL_ENTRIES,
+];
+export const DUA_BY_ID: Record<string, DuaEntry> = Object.fromEntries(ALL_DUAS.map(d => [d.id, d]));

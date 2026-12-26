@@ -20,6 +20,8 @@ type Props = {
   soundOn: boolean;
   onFinish?: () => void;
   finishLabel?: string;
+  favIds?: string[];
+  onToggleFav?: (id: string) => void;
 };
 
 function CounterButton({ item, count, onInc }: { item: AdhkarItem; count: number; onInc: () => void }) {
@@ -48,7 +50,7 @@ function CounterButton({ item, count, onInc }: { item: AdhkarItem; count: number
 }
 
 export default function AdhkarAccordion({
-  title, subtitle, accent, icon, items, counts, onCount, onExit, soundOn, onFinish, finishLabel,
+  title, subtitle, accent, icon, items, counts, onCount, onExit, soundOn, onFinish, finishLabel, favIds, onToggleFav,
 }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const advancing = useRef(false);
@@ -115,7 +117,7 @@ export default function AdhkarAccordion({
             <button key={it.id} onClick={() => setOpen(i)} className={`rd-row mc-btn ${done ? "is-done" : ""} ${isNext ? "is-next" : ""}`}>
               <span className="rd-check">{done ? <Check size={15} strokeWidth={3.5} /> : <span>{i + 1}</span>}</span>
               <span className="rd-main">
-                <span className="rd-title">{it.title}{it.repetitions > 1 ? <em> ×{it.repetitions}</em> : null}</span>
+                <span className="rd-title">{favIds?.includes(it.id) ? "⭐ " : ""}{it.title}{it.repetitions > 1 ? <em> ×{it.repetitions}</em> : null}</span>
                 {it.situation && <span className="rd-sit">{it.situation}</span>}
                 <span className="font-arabic rd-preview" dir="rtl">{it.arabic}</span>
                 {isNext && <span className="rd-cta">{doneN === 0 ? "Commencer" : "Continuer"}</span>}
@@ -160,6 +162,11 @@ export default function AdhkarAccordion({
             <div className="font-arabic rd-arabic" dir="rtl">{cur.arabic}</div>
             {cur.french && <div className="rd-french">« {cur.french} »</div>}
             {cur.source && <div className="rd-source">{cur.source}</div>}
+            {onToggleFav && !cur.source?.startsWith("Mes duas") && (
+              <button onClick={() => onToggleFav(cur.id)} className={`rd-fav mc-btn mc-scale-tap ${favIds?.includes(cur.id) ? "is-on" : ""}`}>
+                {favIds?.includes(cur.id) ? "⭐ Dans mes duas (retirer)" : "☆ Ajouter à mes duas"}
+              </button>
+            )}
             {cur.isCounter && (
               <div style={{ display: "flex", justifyContent: "center", margin: "6px 0 16px" }}>
                 <CounterButton item={cur} count={curCount} onInc={() => inc(open)} />

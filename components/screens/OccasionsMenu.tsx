@@ -20,7 +20,7 @@ const TOPIC_META: Record<string, { emoji: string; label: string }> = {
   janazah: { emoji: "🕊️", label: "Défunt" }, enfants: { emoji: "👶", label: "Enfants" },
   marche: { emoji: "🏪", label: "Marché" }, vendredi: { emoji: "📅", label: "Vendredi" },
   prophetes: { emoji: "🌙", label: "Duas des prophètes" }, besoin: { emoji: "🚪", label: "Portes fermées" },
-  videos: { emoji: "🎬", label: "Duas des vidéos" }, occasions: { emoji: "✨", label: "Occasions" },
+  occasions: { emoji: "✨", label: "Occasions" },
   adoration: { emoji: "🕯️", label: "Adoration" }, caractere: { emoji: "🌱", label: "Caractère" },
   coran: { emoji: "📖", label: "Coran" }, dhikr: { emoji: "📿", label: "Dhikr" },
   famille: { emoji: "🏠", label: "Famille" }, foi: { emoji: "🌸", label: "Foi" },
@@ -36,7 +36,7 @@ const TOPIC_META: Record<string, { emoji: string; label: string }> = {
 };
 const meta = (t: string) => TOPIC_META[t] ?? { emoji: "🤲", label: t.charAt(0).toUpperCase() + t.slice(1) };
 
-export default function OccasionsMenu({ onExit }: { onExit: () => void }) {
+export default function OccasionsMenu({ onExit, favIds, onToggleFav }: { onExit: () => void; favIds: string[]; onToggleFav: (id: string) => void }) {
   const [topic, setTopic] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -58,6 +58,7 @@ export default function OccasionsMenu({ onExit }: { onExit: () => void }) {
         title={m.label} subtitle={`${list.length} dua${list.length > 1 ? "s" : ""}`} accent="#c2603a" icon={<span style={{ fontSize: 20 }}>{m.emoji}</span>}
         items={list.map(entryToItem)} counts={counts}
         onCount={(id, n) => setCounts(c => ({ ...c, [id]: n }))}
+        favIds={favIds} onToggleFav={onToggleFav}
         onExit={() => setTopic(null)} soundOn={false}
       />
     );

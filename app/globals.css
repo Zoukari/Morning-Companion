@@ -258,3 +258,6 @@ body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiase
 .db-row { display: flex; gap: 14px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); }
 .db-row.is-cur { border-color: var(--primary); background: var(--gold-soft); }
 .db-row.is-locked { opacity: .55; }
+
+.rd-fav { display: block; margin: 12px auto 4px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; }
+.rd-fav.is-on { background: var(--gold-soft); }

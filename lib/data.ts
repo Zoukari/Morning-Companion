@@ -1370,6 +1370,10 @@ export type HadithEntry = {
 };
 
 export const HADITH_COLLECTION: HadithEntry[] = [
+  { id: "hz03", arabic: "مَنْ أَحْيَا سُنَّةً غَفَلَ النَّاسُ عَنْهَا وَعَمِلَ بِهَا وَذَكَّرَهُمْ بِهَا فَلَهُ أَجْرُهُ وَأَجْرُ الْعَامِلِينَ بِهَا بِسَبَبِهِ بِإِذْنِ اللَّهِ",
+    french: "Celui qui fait revivre une sunna que les gens ont délaissée, la pratique et la leur rappelle, aura sa récompense et celle de ceux qui la pratiquent grâce à lui, par la permission d'Allah.",
+    explanation: "À vérifier : cette formulation circule dans 3 vidéos sans source et n'est pas une parole prophétique mot pour mot. L'idée est établie : « Celui qui instaure en Islam une belle pratique aura sa récompense et celle de ceux qui la suivent après lui, sans rien diminuer de leur récompense » (Sahih Muslim n°1017). Un autre hadith sur « faire revivre une sunna délaissée » existe chez at-Tirmidhi n°2677, mais les savants divergent sur son authenticité.",
+    source: "Vidéos Instagram (3) · formulation sans source · idée confirmée par Sahih Muslim n°1017", topic: "foi" },
   { id: "hz01", arabic: "إِنَّهَا سَاعَةٌ تُفْتَحُ فِيهَا أَبْوَابُ السَّمَاءِ، فَأُحِبُّ أَنْ يَصْعَدَ لِي فِيهَا عَمَلٌ صَالِحٌ",
     french: "C'est une heure où les portes du ciel sont ouvertes, et j'aime qu'une bonne œuvre monte pour moi à ce moment-là. (Le Prophète ﷺ disait cela en priant quatre rakaas après le zawal, avant le Dhuhr.)",
     explanation: "La prière de Zawal : quatre rakaas quand le soleil vient de dépasser le zénith, juste avant la prière du Dhuhr. Une vidéo promet qu'elle apporte mariage, maison, richesse et enfants : ces promesses ne figurent pas dans ce hadith. Il parle seulement d'une heure où les portes du ciel s'ouvrent, ce qui en fait un bon moment pour faire dua.",

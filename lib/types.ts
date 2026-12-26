@@ -82,7 +82,7 @@ export const defaultApp = (): AppData => ({
     language: "fr", userName: "",
     notifWindowStart: "05:00", notifWindowEnd: "06:30",
     timeZone: "", notifications: true, pushEnabled: false,
-    strictMode: false, soundCounter: true, theme: "dark",
+    strictMode: false, soundCounter: true, theme: "light",
   },
   days: { [todayKey()]: defaultDay() },
 });

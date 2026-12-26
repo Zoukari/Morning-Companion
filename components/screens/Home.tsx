@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { useEffect, useState } from "react";
-import { Settings as SettingsIcon, Check, ArrowRight, BarChart3, Moon, BookOpen, Star, Sunset, Plane, Sparkles, Globe, Heart } from "lucide-react";
+import { Settings as SettingsIcon, Check, ArrowRight, BarChart3, BookOpen, Globe } from "lucide-react";
 import { AppData, DayData } from "@/lib/types";
 import { ADHKAR, EVENING_ADHKAR, QIYAM_ADHKAR, MES_DUAS, IFTAR_ADHKAR, TRAVEL_ADHKAR, QUOTES, ENCOURAGEMENTS } from "@/lib/data";
 import { t, Lang } from "@/lib/i18n";
@@ -59,41 +59,52 @@ export default function Home({
           </button>
         }
       />
-      <div style={{ position: "relative", zIndex: 1, padding: "10px 24px" }}>
-        <div className="font-arabic" dir="rtl" style={{ fontSize: 26, color: "var(--gold)", marginBottom: 6, textAlign: "right" }}>
-          السلام عليكم ورحمة الله وبركاته {arabicName && `يا ${arabicName}`}
+      <div style={{ position: "relative", zIndex: 1, padding: "6px 22px 10px" }}>
+        <div className="font-arabic" dir="rtl" style={{ fontSize: 28, color: "var(--gold)", textAlign: "right", lineHeight: 1.6 }}>
+          السلام عليكم {arabicName && `يا ${arabicName}`}
         </div>
-        <div className="font-display" style={{ fontSize: 24, marginTop: 18, lineHeight: 1.3 }}>
-          Aujourd&apos;hui est une nouvelle occasion<br />de se rapprocher d&apos;Allah.
+        <div className="font-display" style={{ fontSize: 30, marginTop: 8, lineHeight: 1.2, color: "var(--text)" }}>
+          Une nouvelle journée<br />pour se rapprocher d&apos;Allah.
         </div>
-
-        <div key={`enc-${quoteIdx}`} className="mc-fade-in" style={{ marginTop: 12, fontSize: 19, color: "var(--gold)", lineHeight: 1.4, fontWeight: 700 }}>
+        <div key={`enc-${quoteIdx}`} className="mc-fade-in" style={{ marginTop: 10, fontSize: 15.5, color: "var(--gold)", lineHeight: 1.45, fontWeight: 600 }}>
           {encouragement}
         </div>
-
-        <div style={{ display: "flex", gap: 10, marginTop: 24, fontSize: 13, color: "var(--text-dim)" }}>
-          <span style={{ textTransform: "capitalize" }}>{dateStr}</span>
-          <span>·</span>
-          <span>{timeStr}</span>
+        <div style={{ marginTop: 8, fontSize: 13, color: "var(--text-dim)" }}>
+          <span style={{ textTransform: "capitalize" }}>{dateStr}</span> · {timeStr}
         </div>
 
-        <div className="mc-card mc-hero-card" style={{ marginTop: 28 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-            <span style={{ fontSize: 13, color: "var(--text-dim)" }}>Progression du jour</span>
-            <span className="font-display" style={{ fontSize: 20, color: "var(--emerald)" }}>{pct}%</span>
-          </div>
-          <ProgressBar pct={pct} />
-          <div style={{ display: "flex", gap: 18, marginTop: 16, fontSize: 12, color: "var(--text-dim)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <Check size={13} color={day.adhkarCompleted ? "var(--emerald)" : "var(--text-faint)"} /> Adhkar
+        <div className="mc-hero">
+          <svg width="78" height="78" viewBox="0 0 78 78" style={{ flex: "none" }}>
+            <circle cx="39" cy="39" r="32" fill="none" stroke="var(--hero-track)" strokeWidth="7" />
+            <circle cx="39" cy="39" r="32" fill="none" stroke="var(--hero-accent)" strokeWidth="7" strokeLinecap="round"
+              strokeDasharray={2 * Math.PI * 32} strokeDashoffset={2 * Math.PI * 32 * (1 - pct / 100)} transform="rotate(-90 39 39)" />
+            <text x="39" y="44" textAnchor="middle" fontSize="17" fontWeight="700" fill="var(--hero-text)">{pct}%</text>
+          </svg>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="mc-hero-kicker">{day.adhkarCompleted ? "Routine du matin" : "Adhkar du matin"}</div>
+            <div className="font-display" style={{ fontSize: 21, marginTop: 3 }}>
+              {day.adhkarCompleted ? (day.routineCompleted ? "Journée accomplie" : "Adhkar terminés") : `${day.adhkarIndex} sur ${ADHKAR.length} lus`}
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <Check size={13} color={day.routineCompleted ? "var(--emerald)" : "var(--text-faint)"} /> Routine
-            </div>
+            <button onClick={onStart} className="mc-hero-btn mc-btn mc-scale-tap">{cta} <ArrowRight size={16} /></button>
           </div>
         </div>
 
         <PrayerTracker day={day} setDay={setDay} />
+
+        <div className="mc-section-label">Mes livres de duas</div>
+        <div className="mc-grid">
+          <Book onClick={onOpenEveningAdhkar} ar="مَسَاء" title="Azkar du soir"
+            meta={day.eveningAdhkarCompleted ? "done" : `${EVENING_ADHKAR.length} invocations`} />
+          <Book onClick={onOpenQiyamAdhkar} ar="قِيَام" title="Qiyam al-Layl"
+            meta={day.qiyamAdhkarCompleted ? "done" : `${QIYAM_ADHKAR.length} invocations`} />
+          <Book onClick={onOpenIftarAdhkar} ar="إِفْطَار" title="Avant l'iftar"
+            meta={day.iftarAdhkarCompleted ? "done" : `${IFTAR_ADHKAR.length} invocations`} />
+          <Book onClick={onOpenTravelAdhkar} ar="سَفَر" title={tr.btn_travel.replace(/\s*\(.*?\)/, "")}
+            meta={day.travelAdhkarCompleted ? "done" : `${TRAVEL_ADHKAR.length} invocations`} />
+          <Book onClick={onOpenOccasionsAdhkar} ar="دَعَوَات" title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} meta="Toutes les rubriques" />
+          <Book onClick={onOpenMesDuas} ar="دُعَائِي" title="Mes duas" dark
+            meta={day.mesDuasCompleted ? "done" : `${MES_DUAS.length} demandes`} />
+        </div>
 
         <div key={quoteIdx} className="mc-fade-in mc-card mc-quote" style={{
           marginTop: 18, padding: 20, borderRadius: 20, position: "relative",
@@ -124,42 +135,14 @@ export default function Home({
           <div style={{ marginTop: 6, fontSize: 11, color: "var(--text-dim)", letterSpacing: 0.3 }}>— {quote.source}</div>
         </div>
 
-        <button onClick={onStart} className="mc-btn mc-scale-tap mc-cta" style={{ marginTop: 30 }}>
-          {cta} <ArrowRight size={17} />
-        </button>
-
-        <button onClick={onOpenDashboard} className="mc-btn" style={{
-          marginTop: 14, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid var(--border)",
-          background: "transparent", color: "var(--text-dim)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-        }}>
+        <button onClick={onOpenDashboard} className="mc-btn mc-ghost">
           <BarChart3 size={15} /> Tableau de bord · série de {app.streak} jour{app.streak > 1 ? "s" : ""}
         </button>
-
         {day.adhkarCompleted && (
-          <button onClick={onReviewAdhkar} className="mc-btn" style={{
-            marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid var(--border)",
-            background: "transparent", color: "var(--text-dim)", fontSize: 13, cursor: "pointer",
-            display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-          }}>
+          <button onClick={onReviewAdhkar} className="mc-btn mc-ghost" style={{ marginTop: 10 }}>
             <BookOpen size={15} /> Revoir les adhkar du matin
           </button>
         )}
-
-        <div className="mc-section-label">Compléments</div>
-        <div className="mc-grid">
-          <Tile onClick={onOpenEveningAdhkar} accent="#818cf8" icon={<Moon size={18} />} title="Azkar du soir"
-            meta={day.eveningAdhkarCompleted ? "done" : `${day.eveningAdhkarIndex}/${EVENING_ADHKAR.length}`} />
-          <Tile onClick={onOpenQiyamAdhkar} accent="#C8A75D" icon={<Star size={18} />} title="Qiyam al-Layl"
-            meta={day.qiyamAdhkarCompleted ? "done" : `${day.qiyamAdhkarIndex}/${QIYAM_ADHKAR.length}`} />
-          <Tile onClick={onOpenIftarAdhkar} accent="#fb923c" icon={<Sunset size={18} />} title="Avant l'iftar"
-            meta={day.iftarAdhkarCompleted ? "done" : `${day.iftarAdhkarIndex}/${IFTAR_ADHKAR.length}`} />
-          <Tile onClick={onOpenTravelAdhkar} accent="#38bdf8" icon={<Plane size={18} />} title={tr.btn_travel.replace(/\s*\(.*?\)/, "")}
-            meta={day.travelAdhkarCompleted ? "done" : `${day.travelAdhkarIndex}/${TRAVEL_ADHKAR.length}`} />
-          <Tile onClick={onOpenOccasionsAdhkar} accent="#a78bfa" icon={<Sparkles size={18} />} title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} />
-          <Tile onClick={onOpenMesDuas} accent="#ec4899" icon={<Heart size={18} />} title="Mes duas"
-            meta={day.mesDuasCompleted ? "done" : `${day.mesDuasIndex}/${MES_DUAS.length}`} />
-        </div>
 
         {!klikFixed && <KlikBadgeWrapper />}
       </div>
@@ -181,15 +164,15 @@ export default function Home({
   );
 }
 
-function Tile({ onClick, accent, icon, title, meta }: {
-  onClick: () => void; accent: string; icon: React.ReactNode; title: string; meta?: string;
+function Book({ onClick, ar, title, meta, dark }: {
+  onClick: () => void; ar: string; title: string; meta?: string; dark?: boolean;
 }) {
   return (
-    <button onClick={onClick} className="mc-tile mc-btn mc-scale-tap">
-      <span className="mc-tile-icon" style={{ color: accent, background: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}33` }}>{icon}</span>
-      <span className="mc-tile-title">{title}</span>
-      <span className="mc-tile-meta">
-        {meta === "done" ? <Check size={13} color="var(--emerald)" /> : (meta ?? "Ouvrir")}
+    <button onClick={onClick} className={`mc-book mc-btn mc-scale-tap ${dark ? "is-dark" : ""}`}>
+      <span className="font-arabic mc-book-ar" dir="rtl">{ar}</span>
+      <span className="mc-book-title">{title}</span>
+      <span className="mc-book-meta">
+        {meta === "done" ? <><Check size={13} /> Terminé</> : meta}
       </span>
     </button>
   );

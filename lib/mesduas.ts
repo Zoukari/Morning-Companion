@@ -69,6 +69,7 @@ const SIT: Record<string, string> = {
   "vd-66": "Pour confier à Allah la personne que tu aimes.",
   "vd-67": "Pour le bonheur et la protection de celle que tu aimes.",
   "vd-68": "En sujud : demander la réconciliation et que vos cœurs soient un bien l'un pour l'autre.",
+  "vd-69": "Avant de parler en public, de plaider ou de passer un entretien.",
   "vd-43": "Après un péché, ou quand tu crains que tes fautes soient trop lourdes.",
 };
 
@@ -154,7 +155,7 @@ export const MES_CATEGORIES: MesCategory[] = [
   { id: "protection", emoji: "🛡️", title: "Protection et santé", desc: "Se placer sous la garde d'Allah", items: vd(12, 13, 14, 19, 20, 38, 39, 61) },
   { id: "coeur", emoji: "💙", title: "Cœur apaisé", desc: "Détresse, peur, étroitesse", items: vd(18, 23, 26, 30, 45, 60) },
   { id: "foi", emoji: "🌸", title: "Foi et gratitude", desc: "Remercier, aimer la foi", items: vd(21, 22, 25, 32, 33, 57, 64) },
-  { id: "guidance", emoji: "🧭", title: "Réussite et guidance", desc: "Études, projets, victoire", items: vd(24, 31, 34, 40) },
+  { id: "guidance", emoji: "🧭", title: "Réussite et guidance", desc: "Études, projets, victoire", items: vd(24, 31, 34, 40, 69) },
   { id: "mariage", emoji: "💍", title: "Mariage et cœur", desc: "Union licite, la personne aimée", items: vd(58, 59, 66, 67, 68) },
   { id: "maison", emoji: "🏠", title: "Maison et omra", desc: "Un lieu béni, un voyage sacré", items: vd(54, 55, 56) },
   { id: "pardon", emoji: "🌿", title: "Pardon et repentir", desc: "Revenir vers Allah", items: vd(41, 43, 62, 63) },

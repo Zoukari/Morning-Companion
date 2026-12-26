@@ -1230,6 +1230,10 @@ export const DUA_COLLECTION: DuaEntry[] = [
     french: "Ô Allah, réconcilie-nous et arrange ce qu'il y a entre nous ; fais de mon cœur un bien pour lui, et de son cœur un bien pour moi.",
     when: "Dua du mariage avec celui qu'on aime · En sujud, après « Subhana Rabbiyal-A'la »", source: "Invocation libre vue en vidéo @samer_fahdo, pas une dua prophétique · à vérifier", topic: "mariage" },
 
+  { id: "vd-69", arabic: "رَبِّ اشْرَحْ لِي صَدْرِي، وَيَسِّرْ لِي أَمْرِي، وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي، يَفْقَهُوا قَوْلِي",
+    french: "Seigneur, ouvre-moi la poitrine, facilite-moi ma tâche, dénoue le nœud de ma langue afin qu'ils comprennent mes paroles.",
+    when: "Dua de Musa avant de parler · Avant une prise de parole, un entretien, une plaidoirie", source: "Coran 20:25-28 · ajoutée d'après ta description de la vidéo @f24.ls (aucun texte à l'écran, audio non lu)", topic: "connaissance" },
+
   // ─── Compléments Matin ────────────────────────────────────────────────────
   { id: "du-m10", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
     french: "Ô Allah, je Te demande un savoir utile, un rizq pur et une œuvre acceptée.",
@@ -1366,6 +1370,14 @@ export type HadithEntry = {
 };
 
 export const HADITH_COLLECTION: HadithEntry[] = [
+  { id: "hz01", arabic: "إِنَّهَا سَاعَةٌ تُفْتَحُ فِيهَا أَبْوَابُ السَّمَاءِ، فَأُحِبُّ أَنْ يَصْعَدَ لِي فِيهَا عَمَلٌ صَالِحٌ",
+    french: "C'est une heure où les portes du ciel sont ouvertes, et j'aime qu'une bonne œuvre monte pour moi à ce moment-là. (Le Prophète ﷺ disait cela en priant quatre rakaas après le zawal, avant le Dhuhr.)",
+    explanation: "La prière de Zawal : quatre rakaas quand le soleil vient de dépasser le zénith, juste avant la prière du Dhuhr. Une vidéo promet qu'elle apporte mariage, maison, richesse et enfants : ces promesses ne figurent pas dans ce hadith. Il parle seulement d'une heure où les portes du ciel s'ouvrent, ce qui en fait un bon moment pour faire dua.",
+    source: "Jami' at-Tirmidhi n°478 · classé hasan (vidéo @al.missek_ à l'origine de l'ajout)", topic: "salat" },
+  { id: "hz02", arabic: "حَلَفَ الرَّسُولُ أَنَّ كُلَّ دَعَوَاتِكَ تُسْتَجَابُ",
+    french: "Le Messager a juré que toutes tes invocations sont exaucées. (Texte vu dans une vidéo, sans source.)",
+    explanation: "À vérifier : cette phrase n'a pas de source citée et je n'ai pas trouvé son texte exact. Ce qui est établi : aucun musulman n'invoque Allah sans péché ni rupture de liens sans qu'Allah lui donne l'une de trois choses : la réponse rapide, la mise de côté pour l'au-delà, ou l'écartement d'un mal équivalent (hadith rapporté par Ahmad, classé hasan).",
+    source: "Vidéo @28ylli · phrase sans source, à vérifier · hadith des trois réponses : Musnad Ahmad", topic: "foi" },
   { id: "h001", arabic: "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
     french: "Les actes ne valent que par les intentions.",
     explanation: "Principe fondateur de la charia : toute action est jugée selon l'intention qui la motive. Une bonne œuvre faite pour la gloire vaut peu ; une action ordinaire faite pour Allah vaut beaucoup.",

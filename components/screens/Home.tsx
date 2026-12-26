@@ -23,6 +23,11 @@ export default function Home({
   setDay: (updater: (d: DayData) => DayData) => void;
 }) {
   const [quoteIdx, setQuoteIdx] = useState(() => Math.floor(Math.random() * QUOTES.length));
+  const [klikFixed, setKlikFixed] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setKlikFixed(false), 20000);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
     const timer = setInterval(() => {
       setQuoteIdx(i => (i + 1) % QUOTES.length);
@@ -47,7 +52,7 @@ export default function Home({
   if (overallDone) cta = "Voir le tableau de bord";
 
   return (
-    <div className="mc-fade-in" style={{ minHeight: "100vh", paddingBottom: 90, position: "relative", overflowX: "hidden" }}>
+    <div className="mc-fade-in" style={{ minHeight: "100vh", paddingBottom: klikFixed ? 110 : 90, position: "relative", overflowX: "hidden" }}>
       <AtmosphereBackground />
       <TopBar
         title=""
@@ -101,7 +106,7 @@ export default function Home({
             meta={day.travelAdhkarCompleted ? "done" : `${TRAVEL_ADHKAR.length} invocations`} />
           <Book onClick={onOpenOccasionsAdhkar} emoji="🤲" ar="دَعَوَات" title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} meta="Toutes les rubriques" />
           <Book onClick={onOpenMesDuas} emoji="💛" ar="دُعَائِي" title="Mes duas" dark
-            meta={day.mesDuasCompleted ? "done" : `${MES_TOTAL} duas · 10 catégories`} />
+            meta={day.mesDuasCompleted ? "done" : `${MES_TOTAL} duas · 11 catégories`} />
         </div>
 
         <div key={quoteIdx} className="mc-fade-in mc-card mc-quote" style={{
@@ -141,11 +146,23 @@ export default function Home({
             <BookOpen size={15} /> Revoir les adhkar du matin
           </button>
         )}
+
+        {!klikFixed && <KlikBadgeWrapper />}
       </div>
 
       {/* Floating language toggle — bottom right */}
       <LangToggle lang={lang} onChange={(l) => setApp(a => (a ? { ...a, settings: { ...a.settings, language: l } } : a))} />
 
+      {klikFixed && (
+        <div style={{
+          position: "fixed", bottom: 14, left: 0, right: 0, zIndex: 50,
+          display: "flex", justifyContent: "center", pointerEvents: "none",
+        }}>
+          <div style={{ pointerEvents: "all" }}>
+            <KlikBadge />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -164,6 +181,42 @@ function Book({ onClick, ar, title, meta, dark, emoji }: {
         {meta === "done" ? <><Check size={13} /> Terminé</> : meta}
       </span>
     </button>
+  );
+}
+
+function KlikBadge() {
+  return (
+    <a
+      href="https://klikdj.com" target="_blank" rel="noopener noreferrer"
+      style={{
+        display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px",
+        borderRadius: 999, background: "#11111c",
+        border: "1px solid rgba(167,139,250,0.35)",
+        boxShadow: "0 4px 24px rgba(0,0,0,0.5)",
+        textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap",
+      }}
+    >
+      <div style={{
+        width: 20, height: 20, borderRadius: "50%",
+        background: "linear-gradient(135deg, #d9c5f9, #b79cf0)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: 11, fontWeight: 800, color: "#1a1a2e", flexShrink: 0,
+      }}>K</div>
+      <span style={{ fontSize: 12, color: "#b0b0c0", whiteSpace: "nowrap" }}>
+        Site fait par <strong style={{ color: "#a78bfa" }}>KLIK</strong>
+      </span>
+      <span style={{ fontSize: 12, color: "#45454f" }}>|</span>
+      <span style={{ fontSize: 12, color: "#b0b0c0" }}>© {new Date().getFullYear()}</span>
+    </a>
+  );
+}
+
+// Wrapper shown inline at footer (with spacing)
+function KlikBadgeWrapper() {
+  return (
+    <div style={{ display: "flex", justifyContent: "center", marginTop: 28, paddingBottom: 8 }}>
+      <KlikBadge />
+    </div>
   );
 }
 

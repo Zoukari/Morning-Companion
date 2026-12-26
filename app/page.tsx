@@ -117,7 +117,7 @@ export default function Page() {
     const theme = app.settings.theme;
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f1e3" : "#0c1226");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f8efe1" : "#1c130e");
   }, [app?.settings.theme]);
 
   const setDay = useCallback((updater: (d: DayData) => DayData) => {

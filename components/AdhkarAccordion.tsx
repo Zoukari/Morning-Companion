@@ -116,6 +116,7 @@ export default function AdhkarAccordion({
               <span className="rd-check">{done ? <Check size={15} strokeWidth={3.5} /> : <span>{i + 1}</span>}</span>
               <span className="rd-main">
                 <span className="rd-title">{it.title}{it.repetitions > 1 ? <em> ×{it.repetitions}</em> : null}</span>
+                {it.situation && <span className="rd-sit">{it.situation}</span>}
                 <span className="font-arabic rd-preview" dir="rtl">{it.arabic}</span>
                 {isNext && <span className="rd-cta">{doneN === 0 ? "Commencer" : "Continuer"}</span>}
               </span>
@@ -155,7 +156,10 @@ export default function AdhkarAccordion({
           <div key={cur.id} className="rd-card mc-fade-in">
             <div className="rd-kicker">{title}</div>
             <div className="rd-card-title">{cur.title}</div>
+            {cur.situation && <div className="rd-sitchip">🕒 {cur.situation}</div>}
             <div className="font-arabic rd-arabic" dir="rtl">{cur.arabic}</div>
+            {cur.french && <div className="rd-french">« {cur.french} »</div>}
+            {cur.source && <div className="rd-source">{cur.source}</div>}
             {cur.isCounter && (
               <div style={{ display: "flex", justifyContent: "center", margin: "6px 0 16px" }}>
                 <CounterButton item={cur} count={curCount} onInc={() => inc(open)} />

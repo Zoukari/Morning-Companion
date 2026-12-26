@@ -8,6 +8,9 @@ import { t, Lang } from "@/lib/i18n";
 import { toArabicName } from "@/lib/transliterate";
 import { AtmosphereBackground, ProgressBar, TopBar } from "../ui";
 import PrayerTracker from "../PrayerTracker";
+import { MES_CATEGORIES } from "@/lib/mesduas";
+
+const MES_TOTAL = MES_CATEGORIES.reduce((n, x) => n + x.items.length, 0);
 
 export default function Home({
   app, day, now, onStart, onOpenDashboard, onOpenSettings, onOpenEveningAdhkar, onOpenQiyamAdhkar, onOpenIftarAdhkar, onOpenTravelAdhkar, onOpenOccasionsAdhkar, onOpenMesDuas, onReviewAdhkar, setApp, setDay,
@@ -93,17 +96,17 @@ export default function Home({
 
         <div className="mc-section-label">Mes livres de duas</div>
         <div className="mc-grid">
-          <Book onClick={onOpenEveningAdhkar} ar="مَسَاء" title="Azkar du soir"
+          <Book onClick={onOpenEveningAdhkar} emoji="🌙" ar="مَسَاء" title="Azkar du soir"
             meta={day.eveningAdhkarCompleted ? "done" : `${EVENING_ADHKAR.length} invocations`} />
-          <Book onClick={onOpenQiyamAdhkar} ar="قِيَام" title="Qiyam al-Layl"
+          <Book onClick={onOpenQiyamAdhkar} emoji="🕯️" ar="قِيَام" title="Qiyam al-Layl"
             meta={day.qiyamAdhkarCompleted ? "done" : `${QIYAM_ADHKAR.length} invocations`} />
-          <Book onClick={onOpenIftarAdhkar} ar="إِفْطَار" title="Avant l'iftar"
+          <Book onClick={onOpenIftarAdhkar} emoji="🌇" ar="إِفْطَار" title="Avant l'iftar"
             meta={day.iftarAdhkarCompleted ? "done" : `${IFTAR_ADHKAR.length} invocations`} />
-          <Book onClick={onOpenTravelAdhkar} ar="سَفَر" title={tr.btn_travel.replace(/\s*\(.*?\)/, "")}
+          <Book onClick={onOpenTravelAdhkar} emoji="✈️" ar="سَفَر" title={tr.btn_travel.replace(/\s*\(.*?\)/, "")}
             meta={day.travelAdhkarCompleted ? "done" : `${TRAVEL_ADHKAR.length} invocations`} />
-          <Book onClick={onOpenOccasionsAdhkar} ar="دَعَوَات" title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} meta="Toutes les rubriques" />
-          <Book onClick={onOpenMesDuas} ar="دُعَائِي" title="Mes duas" dark
-            meta={day.mesDuasCompleted ? "done" : `${MES_DUAS.length} demandes`} />
+          <Book onClick={onOpenOccasionsAdhkar} emoji="🤲" ar="دَعَوَات" title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} meta="Toutes les rubriques" />
+          <Book onClick={onOpenMesDuas} emoji="💛" ar="دُعَائِي" title="Mes duas" dark
+            meta={day.mesDuasCompleted ? "done" : `${MES_TOTAL} duas · 10 catégories`} />
         </div>
 
         <div key={quoteIdx} className="mc-fade-in mc-card mc-quote" style={{
@@ -164,12 +167,15 @@ export default function Home({
   );
 }
 
-function Book({ onClick, ar, title, meta, dark }: {
-  onClick: () => void; ar: string; title: string; meta?: string; dark?: boolean;
+function Book({ onClick, ar, title, meta, dark, emoji }: {
+  onClick: () => void; ar: string; title: string; meta?: string; dark?: boolean; emoji?: string;
 }) {
   return (
     <button onClick={onClick} className={`mc-book mc-btn mc-scale-tap ${dark ? "is-dark" : ""}`}>
-      <span className="font-arabic mc-book-ar" dir="rtl">{ar}</span>
+      <span className="mc-book-top">
+        <span className="mc-cat-emoji">{emoji}</span>
+        <span className="font-arabic mc-book-ar" dir="rtl">{ar}</span>
+      </span>
       <span className="mc-book-title">{title}</span>
       <span className="mc-book-meta">
         {meta === "done" ? <><Check size={13} /> Terminé</> : meta}

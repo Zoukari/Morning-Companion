@@ -105,7 +105,7 @@ export type Level = {
 };
 
 export const LEVELS: Level[] = [
-  { number: 0,  emoji: "⬜", name: "Mubtadi'",  arabic: "مبتدئ",   color: "#6b7280", bg: "rgba(107,114,128,0.12)", threshold: 0,   description: "Tu commences ton chemin. Chaque adhkar et chaque prière comptent.", rule: "Commence aujourd'hui." },
+  { number: 0,  emoji: "🌱", name: "Mubtadi'",  arabic: "مبتدئ",   color: "#6b7280", bg: "rgba(107,114,128,0.12)", threshold: 0,   description: "Tu commences ton chemin. Chaque adhkar et chaque prière comptent.", rule: "Commence aujourd'hui." },
   { number: 1,  emoji: "🤍", name: "Talib",     arabic: "طالب",    color: "#9ca3af", bg: "rgba(156,163,175,0.12)", threshold: 3,   description: "Tu as pris la décision de changer. Le chercheur sincère est déjà sur la voie.", rule: "3 jours de suite." },
   { number: 2,  emoji: "🟤", name: "Mureed",    arabic: "مُريد",   color: "#92400e", bg: "rgba(146,64,14,0.12)",  threshold: 7,   description: "L'aspirant veut Allah par-dessus tout. Continue à forger ta volonté.", rule: "7 jours consécutifs." },
   { number: 3,  emoji: "🟠", name: "Salik",     arabic: "سالك",    color: "#f97316", bg: "rgba(249,115,22,0.12)", threshold: 15,  description: "Le marcheur spirituel est sur le chemin. Il avance même quand c'est difficile.", rule: "15 jours de suite." },

@@ -4,6 +4,9 @@ export type AdhkarItem = {
   arabic: string;
   repetitions: number;
   isCounter?: boolean;
+  french?: string;     // traduction
+  situation?: string;  // pour quelle situation
+  source?: string;
 };
 
 // Edit this array to add / modify invocations — no other code needs to change.

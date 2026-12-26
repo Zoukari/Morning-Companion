@@ -3,37 +3,37 @@
 @tailwind utilities;
 
 :root, html[data-theme="dark"] {
-  --bg: #0a0a0b;
-  --bg-elevated: #141417;
-  --card: #1b1b1f;
-  --text: #f3f2ee;
-  --text-dim: #93938e;
-  --text-faint: #55555a;
-  --border: rgba(255, 255, 255, 0.07);
-  --track: rgba(255, 255, 255, 0.06);
-  --track-strong: rgba(255, 255, 255, 0.12);
-  --emerald: #16A34A;
-  --gold: #C8A75D;
-  --emerald-soft: rgba(22, 163, 74, 0.14);
-  --emerald-line: rgba(22, 163, 74, 0.35);
-  --gold-soft: rgba(200, 167, 93, 0.14);
+  --bg: #0b0f12;
+  --bg-elevated: #11181c;
+  --card: #151d22;
+  --text: #f6f1e7;
+  --text-dim: #b8c0c5;
+  --text-faint: #8a959b;
+  --border: rgba(255, 255, 255, 0.10);
+  --track: rgba(255, 255, 255, 0.08);
+  --track-strong: rgba(255, 255, 255, 0.16);
+  --emerald: #34d3a0;
+  --gold: #e2b867;
+  --emerald-soft: rgba(52, 211, 160, 0.14);
+  --emerald-line: rgba(52, 211, 160, 0.40);
+  --gold-soft: rgba(226, 184, 103, 0.14);
 }
 
 html[data-theme="light"] {
-  --bg: #faf9f6;
-  --bg-elevated: #f1efe9;
-  --card: #ffffff;
-  --text: #1a1a1a;
-  --text-dim: #6b6b66;
-  --text-faint: #a3a39c;
-  --border: rgba(0, 0, 0, 0.08);
-  --track: rgba(0, 0, 0, 0.06);
-  --track-strong: rgba(0, 0, 0, 0.12);
-  --emerald: #16A34A;
-  --gold: #b8894a;
-  --emerald-soft: rgba(22, 163, 74, 0.10);
-  --emerald-line: rgba(22, 163, 74, 0.35);
-  --gold-soft: rgba(184, 137, 74, 0.14);
+  --bg: #f6f2ea;
+  --bg-elevated: #efe9dd;
+  --card: #fffdf8;
+  --text: #1c2326;
+  --text-dim: #4d585d;
+  --text-faint: #7a858a;
+  --border: rgba(0, 0, 0, 0.10);
+  --track: rgba(0, 0, 0, 0.07);
+  --track-strong: rgba(0, 0, 0, 0.14);
+  --emerald: #0d9a72;
+  --gold: #a9772a;
+  --emerald-soft: rgba(13, 154, 114, 0.10);
+  --emerald-line: rgba(13, 154, 114, 0.40);
+  --gold-soft: rgba(169, 119, 42, 0.14);
 }
 
 html[data-theme="light"] .mc-grain { opacity: 0.03; }
@@ -70,8 +70,8 @@ html[data-theme="light"] .mc-card { background: var(--card); box-shadow: 0 1px 2
 .mc-cta {
   width: 100%; padding: 17px; border-radius: 16px; border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: center; gap: 8px;
-  font-size: 15px; font-weight: 600; letter-spacing: 0.2px; color: #fff;
-  background: linear-gradient(135deg, #1fb457 0%, #0f7a37 100%);
+  font-size: 15px; font-weight: 600; letter-spacing: 0.2px;
+  background: linear-gradient(135deg, #3fe0ad 0%, #1ea883 100%); color: #06241b !important;
   box-shadow: 0 10px 28px -10px rgba(22,163,74,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
 }
 
@@ -138,7 +138,7 @@ body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiase
 .mc-dawn-beam {
   position: absolute; pointer-events: none; z-index: 0;
   top: -10%; left: 50%; width: 60%; height: 75%; transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 0%, rgba(200,167,93,0.20) 0%, rgba(22,163,74,0.10) 35%, rgba(10,10,11,0) 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(226,184,103,0.18) 0%, rgba(52,211,160,0.10) 35%, rgba(11,15,18,0) 70%);
   filter: blur(40px); animation: mcBreathe 9s ease-in-out infinite;
 }
 .mc-streaks {
@@ -150,5 +150,27 @@ body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiase
 }
 .mc-horizon {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: linear-gradient(180deg, rgba(30,58,74,0.22) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,0) 70%, rgba(200,167,93,0.08) 100%);
+  background: linear-gradient(180deg, rgba(30,58,74,0.22) 0%, rgba(11,15,18,0) 30%, rgba(11,15,18,0) 70%, rgba(226,184,103,0.08) 100%);
 }
+
+
+/* ─── Accordion lists ─── */
+.acc-head { display: flex; align-items: center; gap: 12px; padding: 20px 16px 14px; }
+.acc-back { width: 40px; height: 40px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.acc-title { font-family: var(--font-fraunces), Georgia, serif; font-size: 24px; line-height: 1.15; color: var(--text); }
+.acc-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 3px; }
+.acc-icon { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.acc-progress-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+.acc-card { border-radius: 18px; background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: border-color .25s ease; }
+.acc-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; background: none; border: none; color: var(--text); text-align: left; cursor: pointer; }
+.acc-num { flex: none; width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.acc-row-title { flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.acc-badge { font-size: 12.5px; color: var(--text-dim); font-weight: 600; }
+.acc-chev { flex: none; color: var(--text-dim); transition: transform .25s ease; }
+.acc-body { padding: 4px 16px 18px; animation: mcFadeIn .3s ease both; }
+.acc-arabic { font-size: 28px; line-height: 2.15; text-align: center; color: var(--text); padding: 18px 6px; border-top: 1px solid var(--border); }
+.acc-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 6px; }
+.acc-done { width: 100%; padding: 15px; border-radius: 14px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.acc-done:disabled { cursor: default; }
+.acc-counter { width: 150px; height: 150px; border-radius: 50%; border: 2px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+.acc-reset { background: none; border: none; color: var(--text-dim); font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 10px; }

@@ -55,7 +55,6 @@ export default function AdhkarAccordion({
 }: Props) {
   const [open, setOpen] = useState<number | null>(null);
   const advancing = useRef(false);
-  const touchX = useRef<number | null>(null);
 
   const isDone = (i: AdhkarItem) => (counts[i.id] || 0) >= i.repetitions;
   const doneN = items.filter(isDone).length;
@@ -135,14 +134,7 @@ export default function AdhkarAccordion({
       )}
 
       {cur && open !== null && typeof document !== "undefined" && createPortal(
-        <div className="rd-sheet"
-          onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchX.current;
-            touchX.current = null;
-            if (Math.abs(dx) > 70) goTo(dx < 0 ? open + 1 : open - 1);
-          }}>
+        <div className="rd-sheet">
           <div className="rd-top">
             <div className="rd-segs">
               {items.map((it, i) => (

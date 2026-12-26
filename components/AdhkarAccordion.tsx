@@ -65,13 +65,13 @@ function Body({ item, count, accent, onCount, soundOn }: {
         ) : (
           <button
             onClick={inc} disabled={done}
-            className="acc-done mc-btn mc-scale-tap"
-            style={done
-              ? { background: `${accent}22`, color: accent, border: `1px solid ${accent}55` }
-              : { background: accent, color: "#0b0f12", border: "1px solid transparent" }}
+            className={`acc-done mc-btn ${done ? "is-done" : ""}`}
+            style={done ? undefined : { background: accent }}
           >
-            <Check size={18} />
-            {done ? "Récité" : item.repetitions > 1 ? `J'ai récité · ${count}/${item.repetitions}` : "J'ai récité"}
+            <span className="acc-done-ico" key={String(done)}><Check size={20} strokeWidth={3} /></span>
+            <span>
+              {done ? "Récité, qu'Allah accepte" : item.repetitions > 1 ? `Réciter · ${count} / ${item.repetitions}` : "J'ai récité"}
+            </span>
           </button>
         )}
         {item.isCounter && (
@@ -124,7 +124,7 @@ export default function AdhkarAccordion({
           const done = c >= it.repetitions;
           const isOpen = open === it.id;
           return (
-            <div key={it.id} className={`acc-card ${isOpen ? "is-open" : ""}`} style={isOpen ? { borderColor: `${accent}66` } : undefined}>
+            <div key={it.id} className={`acc-card ${isOpen ? "is-open" : ""} ${done ? "is-done" : ""}`} style={isOpen ? { borderColor: `${accent}66` } : undefined}>
               <button className="acc-row mc-btn" onClick={() => setOpen(isOpen ? null : it.id)} aria-expanded={isOpen}>
                 <span className="acc-num" style={done
                   ? { background: accent, color: "#0b0f12" }
@@ -136,7 +136,7 @@ export default function AdhkarAccordion({
                 <ChevronDown size={20} className="acc-chev" style={{ transform: isOpen ? "rotate(180deg)" : "none" }} />
               </button>
               {isOpen && (
-                <Body item={it} count={c} accent={accent} soundOn={soundOn} onCount={(n) => onCount(it.id, n)} />
+                <Body item={it} count={c} accent={accent} soundOn={soundOn} onCount={(n) => { onCount(it.id, n); if (n >= it.repetitions) setTimeout(() => setOpen(o => (o === it.id ? null : o)), 900); }} />
               )}
             </div>
           );

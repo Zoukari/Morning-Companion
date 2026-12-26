@@ -155,7 +155,7 @@ body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiase
 
 
 /* ─── Accordion lists ─── */
-.acc-head { display: flex; align-items: center; gap: 12px; padding: 20px 16px 14px; }
+.acc-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px; }
 .acc-back { width: 40px; height: 40px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .acc-title { font-family: var(--font-fraunces), Georgia, serif; font-size: 24px; line-height: 1.15; color: var(--text); }
 .acc-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 3px; }
@@ -170,7 +170,15 @@ body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiase
 .acc-body { padding: 4px 16px 18px; animation: mcFadeIn .3s ease both; }
 .acc-arabic { font-size: 28px; line-height: 2.15; text-align: center; color: var(--text); padding: 18px 6px; border-top: 1px solid var(--border); }
 .acc-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 6px; }
-.acc-done { width: 100%; padding: 15px; border-radius: 14px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-.acc-done:disabled { cursor: default; }
+.acc-done { width: 100%; min-height: 58px; padding: 16px; border-radius: 16px; border: none; font-size: 16px; font-weight: 700; color: #0b0f12; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 8px 20px -10px var(--acc); }
+.acc-done:active { transform: scale(0.97); }
+.acc-done-ico { width: 28px; height: 28px; border-radius: 50%; background: rgba(11,15,18,0.14); display: flex; align-items: center; justify-content: center; animation: accPop .4s cubic-bezier(.3,1.6,.5,1) both; }
+.acc-done.is-done { background: var(--emerald-soft); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--emerald-line); cursor: default; }
+.acc-done.is-done .acc-done-ico { background: var(--emerald); color: #06241b; }
+@keyframes accPop { 0% { transform: scale(0.4); } 100% { transform: scale(1); } }
+.acc-card.is-done { background: linear-gradient(90deg, var(--emerald-soft), transparent 70%), var(--card); }
+.acc-card.is-done .acc-row-title { color: var(--text-dim); }
 .acc-counter { width: 150px; height: 150px; border-radius: 50%; border: 2px solid; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
 .acc-reset { background: none; border: none; color: var(--text-dim); font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 10px; }
+html[data-theme="light"] .acc-num:not([style*="0b0f12"]) { color: var(--text) !important; }
+html[data-theme="light"] .acc-progress-row span:last-child { color: var(--text) !important; }

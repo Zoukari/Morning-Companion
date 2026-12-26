@@ -3,7 +3,7 @@ import React from "react";
 import { ChevronLeft } from "lucide-react";
 
 export const ProgressBar = ({ pct }: { pct: number }) => (
-  <div className="mc-progress-track" style={{ height: 6, width: "100%" }}>
+  <div className="mc-progress-track" style={{ height: 5, width: "100%" }}>
     <div className="mc-progress-fill" style={{ height: "100%", width: `${pct}%` }} />
   </div>
 );
@@ -81,7 +81,7 @@ export const TopBar = ({ title, onBack, right, chip }: { title: string; onBack?:
         </button>
       )}
     </div>
-    <div style={{ fontSize: 13, letterSpacing: 1.5, color: chip ? "#fff" : "var(--text-dim)", textTransform: "uppercase", textShadow: chip ? "0 1px 4px rgba(0,0,0,0.6)" : "none" }}>{title}</div>
+    <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: 2, color: chip ? "#fff" : "var(--text-dim)", textTransform: "uppercase", textShadow: chip ? "0 1px 4px rgba(0,0,0,0.6)" : "none" }}>{title}</div>
     <div style={{ width: chip ? 34 : 32, display: "flex", justifyContent: "flex-end" }}>{right}</div>
   </div>
 );

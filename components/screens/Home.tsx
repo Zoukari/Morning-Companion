@@ -3,7 +3,7 @@ import React from "react";
 import { useEffect, useState } from "react";
 import { Settings as SettingsIcon, Check, ArrowRight, BarChart3, Moon, BookOpen, Star, Sunset, Plane, Sparkles, Globe, Heart } from "lucide-react";
 import { AppData, DayData } from "@/lib/types";
-import { ADHKAR, EVENING_ADHKAR, QIYAM_ADHKAR, IFTAR_ADHKAR, TRAVEL_ADHKAR, QUOTES, ENCOURAGEMENTS } from "@/lib/data";
+import { ADHKAR, EVENING_ADHKAR, QIYAM_ADHKAR, MES_DUAS, IFTAR_ADHKAR, TRAVEL_ADHKAR, QUOTES, ENCOURAGEMENTS } from "@/lib/data";
 import { t, Lang } from "@/lib/i18n";
 import { toArabicName } from "@/lib/transliterate";
 import { AtmosphereBackground, ProgressBar, TopBar } from "../ui";
@@ -49,7 +49,7 @@ export default function Home({
   if (overallDone) cta = "Voir le tableau de bord";
 
   return (
-    <div className="mc-fade-in" style={{ minHeight: "100vh", paddingBottom: klikFixed ? 90 : 40, position: "relative", overflowX: "hidden" }}>
+    <div className="mc-fade-in" style={{ minHeight: "100vh", paddingBottom: klikFixed ? 110 : 90, position: "relative", overflowX: "hidden" }}>
       <AtmosphereBackground />
       <TopBar
         title=""
@@ -77,7 +77,7 @@ export default function Home({
           <span>{timeStr}</span>
         </div>
 
-        <div className="mc-card" style={{ marginTop: 28, borderRadius: 20, padding: 22 }}>
+        <div className="mc-card mc-hero-card" style={{ marginTop: 28 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <span style={{ fontSize: 13, color: "var(--text-dim)" }}>Progression du jour</span>
             <span className="font-display" style={{ fontSize: 20, color: "var(--emerald)" }}>{pct}%</span>
@@ -95,14 +95,12 @@ export default function Home({
 
         <PrayerTracker day={day} setDay={setDay} />
 
-        <div key={quoteIdx} className="mc-fade-in" style={{
-          marginTop: 18, padding: 18, borderRadius: 18,
-          background: "#ffffff", border: "1px solid rgba(0,0,0,0.06)",
-          boxShadow: "0 4px 20px rgba(0,0,0,0.12)", position: "relative",
+        <div key={quoteIdx} className="mc-fade-in mc-card mc-quote" style={{
+          marginTop: 18, padding: 20, borderRadius: 20, position: "relative",
         }}>
           <div style={{ position: "absolute", top: 12, right: 12 }}>
             <svg width={22} height={22} viewBox="0 0 22 22">
-              <circle cx={11} cy={11} r={9} fill="none" stroke="#e5e0d8" strokeWidth={2.5} />
+              <circle cx={11} cy={11} r={9} fill="none" stroke="var(--track-strong)" strokeWidth={2.5} />
               <circle
                 key={quoteIdx}
                 cx={11} cy={11} r={9} fill="none" stroke="#C8A75D" strokeWidth={2.5}
@@ -116,21 +114,17 @@ export default function Home({
           </div>
 
           {quote.arabic && (
-            <div className="font-arabic" dir="rtl" style={{ fontSize: 17, color: "#8a6a2f", lineHeight: 1.7, marginBottom: 8, textAlign: "right", paddingRight: 28 }}>
+            <div className="font-arabic" dir="rtl" style={{ fontSize: 17, color: "var(--gold)", lineHeight: 1.8, marginBottom: 8, textAlign: "right", paddingRight: 28 }}>
               {quote.arabic}
             </div>
           )}
-          <div style={{ fontSize: 13, color: "#3a3a3a", fontStyle: "italic", lineHeight: 1.5, paddingRight: quote.arabic ? 0 : 28 }}>
+          <div style={{ fontSize: 13.5, color: "var(--text)", fontStyle: "italic", lineHeight: 1.5, paddingRight: quote.arabic ? 0 : 28 }}>
             « {quote.text} »
           </div>
-          <div style={{ marginTop: 6, fontSize: 11, color: "#8a8a85" }}>— {quote.source}</div>
+          <div style={{ marginTop: 6, fontSize: 11, color: "var(--text-dim)", letterSpacing: 0.3 }}>— {quote.source}</div>
         </div>
 
-        <button onClick={onStart} className="mc-btn mc-scale-tap" style={{
-          marginTop: 30, width: "100%", padding: "17px", borderRadius: 16, border: "none",
-          background: "linear-gradient(135deg, var(--emerald), #0f7a37)", color: "#fff",
-          fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-        }}>
+        <button onClick={onStart} className="mc-btn mc-scale-tap mc-cta" style={{ marginTop: 30 }}>
           {cta} <ArrowRight size={17} />
         </button>
 
@@ -152,79 +146,20 @@ export default function Home({
           </button>
         )}
 
-        <button onClick={onOpenEveningAdhkar} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(129,140,248,0.35)",
-          background: "rgba(129,140,248,0.10)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Moon size={15} color="#818cf8" />
-          Azkar du soir (facultatif)
-          {day.eveningAdhkarCompleted ? (
-            <Check size={13} color="var(--emerald)" />
-          ) : (
-            <span style={{ color: "var(--text-faint)" }}>· {day.eveningAdhkarIndex}/{EVENING_ADHKAR.length}</span>
-          )}
-        </button>
-
-        <button onClick={onOpenQiyamAdhkar} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(200,167,93,0.4)",
-          background: "rgba(200,167,93,0.12)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Star size={15} color="var(--gold)" />
-          Qiyam al-Layl (facultatif)
-          {day.qiyamAdhkarCompleted ? (
-            <Check size={13} color="var(--emerald)" />
-          ) : (
-            <span style={{ color: "var(--text-faint)" }}>· {day.qiyamAdhkarIndex}/{QIYAM_ADHKAR.length}</span>
-          )}
-        </button>
-
-        <button onClick={onOpenIftarAdhkar} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(251,146,60,0.4)",
-          background: "rgba(251,146,60,0.12)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Sunset size={15} color="#fb923c" />
-          Avant l&apos;iftar (facultatif)
-          {day.iftarAdhkarCompleted ? (
-            <Check size={13} color="var(--emerald)" />
-          ) : (
-            <span style={{ color: "var(--text-faint)" }}>· {day.iftarAdhkarIndex}/{IFTAR_ADHKAR.length}</span>
-          )}
-        </button>
-
-        <button onClick={onOpenTravelAdhkar} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(56,189,248,0.4)",
-          background: "rgba(56,189,248,0.10)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Plane size={15} color="#38bdf8" />
-          {tr.btn_travel}
-          {day.travelAdhkarCompleted ? (
-            <Check size={13} color="var(--emerald)" />
-          ) : (
-            <span style={{ color: "var(--text-faint)" }}>· {day.travelAdhkarIndex}/{TRAVEL_ADHKAR.length}</span>
-          )}
-        </button>
-
-        <button onClick={onOpenOccasionsAdhkar} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(167,139,250,0.35)",
-          background: "rgba(167,139,250,0.10)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Sparkles size={15} color="#a78bfa" />
-          {tr.btn_occasions}
-        </button>
-
-        <button onClick={onOpenMesDuas} className="mc-btn" style={{
-          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(236,72,153,0.35)",
-          background: "rgba(236,72,153,0.10)", color: "var(--text)", fontSize: 13, cursor: "pointer",
-          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
-        }}>
-          <Heart size={15} color="#ec4899" />
-          Mes Duas Personnelles
-        </button>
+        <div className="mc-section-label">Compléments</div>
+        <div className="mc-grid">
+          <Tile onClick={onOpenEveningAdhkar} accent="#818cf8" icon={<Moon size={18} />} title="Azkar du soir"
+            meta={day.eveningAdhkarCompleted ? "done" : `${day.eveningAdhkarIndex}/${EVENING_ADHKAR.length}`} />
+          <Tile onClick={onOpenQiyamAdhkar} accent="#C8A75D" icon={<Star size={18} />} title="Qiyam al-Layl"
+            meta={day.qiyamAdhkarCompleted ? "done" : `${day.qiyamAdhkarIndex}/${QIYAM_ADHKAR.length}`} />
+          <Tile onClick={onOpenIftarAdhkar} accent="#fb923c" icon={<Sunset size={18} />} title="Avant l'iftar"
+            meta={day.iftarAdhkarCompleted ? "done" : `${day.iftarAdhkarIndex}/${IFTAR_ADHKAR.length}`} />
+          <Tile onClick={onOpenTravelAdhkar} accent="#38bdf8" icon={<Plane size={18} />} title={tr.btn_travel.replace(/\s*\(.*?\)/, "")}
+            meta={day.travelAdhkarCompleted ? "done" : `${day.travelAdhkarIndex}/${TRAVEL_ADHKAR.length}`} />
+          <Tile onClick={onOpenOccasionsAdhkar} accent="#a78bfa" icon={<Sparkles size={18} />} title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} />
+          <Tile onClick={onOpenMesDuas} accent="#ec4899" icon={<Heart size={18} />} title="Mes duas"
+            meta={day.mesDuasCompleted ? "done" : `${day.mesDuasIndex}/${MES_DUAS.length}`} />
+        </div>
 
         {!klikFixed && <KlikBadgeWrapper />}
       </div>
@@ -243,6 +178,20 @@ export default function Home({
         </div>
       )}
     </div>
+  );
+}
+
+function Tile({ onClick, accent, icon, title, meta }: {
+  onClick: () => void; accent: string; icon: React.ReactNode; title: string; meta?: string;
+}) {
+  return (
+    <button onClick={onClick} className="mc-tile mc-btn mc-scale-tap">
+      <span className="mc-tile-icon" style={{ color: accent, background: `${accent}1f`, boxShadow: `inset 0 0 0 1px ${accent}33` }}>{icon}</span>
+      <span className="mc-tile-title">{title}</span>
+      <span className="mc-tile-meta">
+        {meta === "done" ? <Check size={13} color="var(--emerald)" /> : (meta ?? "Ouvrir")}
+      </span>
+    </button>
   );
 }
 

@@ -57,7 +57,43 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.mc-card { background: var(--card); border: 1px solid var(--border); transition: background 0.4s ease, border-color 0.4s ease; }
+.mc-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0) 60%), var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 32px -16px rgba(0,0,0,0.6);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+html[data-theme="light"] .mc-card { background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 28px -16px rgba(0,0,0,0.15); }
+.mc-hero-card { border-radius: 22px; padding: 22px; }
+.mc-quote { border-radius: 20px; }
+
+.mc-cta {
+  width: 100%; padding: 17px; border-radius: 16px; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.2px; color: #fff;
+  background: linear-gradient(135deg, #1fb457 0%, #0f7a37 100%);
+  box-shadow: 0 10px 28px -10px rgba(22,163,74,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+
+.mc-section-label {
+  margin: 28px 2px 12px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 600; display: flex; align-items: center; gap: 12px;
+}
+.mc-section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mc-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left;
+  padding: 14px; border-radius: 18px; cursor: pointer; color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0) 70%), var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px -16px rgba(0,0,0,0.6);
+}
+html[data-theme="light"] .mc-tile { background: var(--card); }
+.mc-tile:hover { border-color: var(--track-strong); }
+.mc-tile-icon { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+.mc-tile-title { font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.mc-tile-meta { font-size: 11.5px; color: var(--text-faint); min-height: 14px; font-variant-numeric: tabular-nums; }
 
 .mc-fade-in { animation: mcFadeIn 0.5s ease both; }
 @keyframes mcFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -75,6 +111,7 @@ html, body {
   50% { transform: scale(1.15); opacity: 0.42; }
 }
 
+body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .mc-progress-track { background: var(--track); border-radius: 999px; overflow: hidden; }
 .mc-progress-fill { background: linear-gradient(90deg, var(--emerald), var(--gold)); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
 

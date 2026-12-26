@@ -122,6 +122,34 @@ export const QIYAM_ADHKAR: AdhkarItem[] = [
     arabic: "اللَّهُمَّ يَسِّرْ لِي أَدَاءَ الْعُمْرَةِ فِي أَقْرَبِ وَقْتٍ، وَتَقَبَّلْهَا مِنِّي، وَاجْعَلْهَا سَبَبًا لِرِضَاكَ عَنِّي" },
 ];
 
+// Mes duas personnelles — les 11 duas du document personnel (sans les extras Qiyam)
+// Partage les mêmes items que les 11 premiers de QIYAM_ADHKAR, avec des IDs distincts
+// pour éviter toute collision dans mesDuasRepCounts vs qiyamAdhkarRepCounts.
+export const MES_DUAS: AdhkarItem[] = [
+  { id: "mes-ouverture", title: "Ouverture — Glorifier Allah avant de demander", repetitions: 1,
+    arabic: "بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ أَنْتَ الْقَوِيُّ وَأَنَا الضَّعِيفُ، أَنْتَ الْغَنِيُّ وَأَنَا الْفَقِيرُ إِلَيْكَ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ، حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ" },
+  { id: "mes-repentir", title: "Le repentir", repetitions: 1,
+    arabic: "اللَّهُمَّ إِنِّي أَتَوَجَّهُ إِلَيْكَ تَائِبًا نَادِمًا عَلَى مَا فَرَّطْتُ، رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ" },
+  { id: "mes-coeur", title: "Le cœur apaisé", repetitions: 1,
+    arabic: "وَيَا رَبِّ، اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي، وَأَزِلْ عَنْ قَلْبِي مَا يُثَقِّلُهُ، اللَّهُمَّ إِنِّي عَبْدُكَ، نَاصِيَتِي بِيَدِكَ، فَرِّجْ عَنِّي ضِيقِي" },
+  { id: "mes-proches", title: "Pour mes proches, mes agents, mes frères", repetitions: 1,
+    arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا وَلِمَنْ يَعْمَلُ مَعَنَا، وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِأَحَدٍ مِنْهُمْ، وَأَلِّفْ بَيْنَ قُلُوبِنَا، وَاحْفَظْهُمْ كَمَا تَحْفَظُ مَا تُحِبُّ، وَارْزُقْهُمْ مِنْ فَضْلِكَ الْوَاسِعِ" },
+  { id: "mes-parents", title: "Pour mes parents", repetitions: 1,
+    arabic: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا، اللَّهُمَّ أَطِلْ عُمْرَهُمَا فِي طَاعَتِكَ وَصِحَّتِهِمَا، وَبَارِكْ لَهُمَا فِي رِزْقِهِمَا" },
+  { id: "mes-visa", title: "Pour mes démarches et mon visa", repetitions: 1,
+    arabic: "رَبِّي، اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، اللَّهُمَّ يَسِّرْ لِي أَمْرَ سَفَرِي وَأَوْرَاقِي، وَافْتَحْ لِي بَابًا كَانَ مُغْلَقًا، وَاجْعَلْ لِي مِنْ كُلِّ ضِيقٍ مَخْرَجًا" },
+  { id: "mes-projets", title: "Pour mes projets — Vagabox, Shakpot, Klik", repetitions: 1,
+    arabic: "رَبِّ اشْرَحْ لِي صَدْرِي، وَيَسِّرْ لِي أَمْرِي، اللَّهُمَّ يَسِّرْ أُمُورِي، وَبَارِكْ لِي فِي مَشَارِيعِي، وَأَعِنِّي عَلَى تَحْقِيقِ مَا فِيهِ خَيْرٌ لِي، وَأَعِنِّي عَلَى حَمْلِ هَذِهِ الْأَمَانَةِ، وَاجْعَلْهَا نَافِعَةً لِي وَلِغَيْرِي" },
+  { id: "mes-doute", title: "Pour le doute sur un nouveau projet (Istikhara)", repetitions: 1,
+    arabic: "وَيَا رَبِّ، فِيمَا تَرَدَّدَ فِيهِ قَلْبِي مِنْ أَمْرٍ جَدِيدٍ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَدُنْيَايَ فَيَسِّرْهُ لِي وَبَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّهُ شَرٌّ لِي فَاصْرِفْهُ عَنِّي وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ" },
+  { id: "mes-mariage", title: "Pour le mariage — Souha", repetitions: 1,
+    arabic: "وَيَا رَبِّ، أَلِّفْ بَيْنَ قُلُوبِنَا وَاجْمَعْنَا عَلَى مَحَبَّتِكَ وَطَاعَتِكَ، رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ، اللَّهُمَّ آنِسْ وَحْدَتِي وَارْزُقْنِي زَوْجَةً صَالِحَةً طَاهِرَةً حَكِيمَةً تَكُونُ سَكَنًا لِقَلْبِي، وَعَوْنًا لِي عَلَى طَاعَتِكَ" },
+  { id: "mes-saro", title: "Pour Saro", repetitions: 1,
+    arabic: "وَيَا رَبِّ، أَخِي سَارُو يَعِيشُ ظُرُوفًا صَعْبَةً، اللَّهُمَّ فَرِّجْ عَنْهُ كَرْبَهُ، وَيَسِّرْ لَهُ أَمْرَهُ، وَأَبْدِلْهُ مِنْ بَعْدِ عُسْرِهِ يُسْرًا، وَاكْشِفْ عَنْهُ مَا هُوَ فِيهِ، وَأَعِنْهُ كَمَا تُعِينُ مَنْ يُحْسِنُ التَّوَكُّلَ عَلَيْكَ" },
+  { id: "mes-cloture", title: "Clôture des duas personnelles", repetitions: 1,
+    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ، وَصَلِّ اللَّهُمَّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ" },
+];
+
 // Avant de couper le jeûne — les 11 duas personnelles du document + duas d'iftar
 export const IFTAR_ADHKAR: AdhkarItem[] = [
   { id: "iftar-ouverture", title: "Ouverture — Glorifier Allah", repetitions: 1,
@@ -654,6 +682,14 @@ export const DUA_COLLECTION: DuaEntry[] = [
     french: "Il n'y a de dieu qu'Allah, Seul, sans associé. À Lui le règne et la louange — Il est Puissant sur toute chose. Gloire à Allah, louange à Allah, pas de dieu sauf Allah, Allah est le Plus Grand.",
     when: "Au réveil la nuit",
     source: "Hisn al-Muslim · Al-Bukhari", topic: "sommeil" },
+  { id: "du-so06", arabic: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+    french: "Allah me suffit. Il n'y a de dieu que Lui. En Lui je place ma confiance — Il est le Seigneur du Trône immense.",
+    when: "7 fois avant de dormir", times: 7,
+    source: "Hisn al-Muslim · Abu Dawud", topic: "sommeil" },
+  { id: "du-so07", arabic: "يَا اللَّهُ أَنْتَ الْجَبَّارُ، تَجْبُرُ الْمَكْسُورَ وَتُعِيدُ مَا ضَاعَ. قَلْبِي يَحْمِلُ شَيْئًا لَا أَجِدُ لَهُ دَائِمًا كَلِمَاتٍ. أَنْتَ تَعْلَمُ مَا هُوَ — لَقَدْ عَلِمْتَهُ دَائِمًا. اللَّهُمَّ لَا تَتْرُكْنِي وَحِيدًا مَعَهُ. احْمِلْ مَا لَا أَسْتَطِيعُ حَمْلَهُ. اشْفِ مَا لَا أَسْتَطِيعُ شِفَاءَهُ. وَحِينَ يَأْتِي الصَّبَاحُ، أَرِنِي وَلَوْ أَصْغَرَ أَثَرٍ أَنَّكَ تَعْمَلُ فِيمَا جِئْتُكَ بِهِ. آمِينَ",
+    french: "Ô Allah, Tu es Al-Jabbar — Celui qui répare le brisé et restaure ce qui est perdu. Mon cœur porte quelque chose pour lequel je n'ai pas toujours les mots. Tu sais ce que c'est. Je Te demande ce soir de ne pas me laisser seul avec ça. Porte ce que je ne peux porter. Guéris ce que je ne peux guérir. Et quand le matin viendra, laisse-moi ressentir le moindre signe que Tu travailles sur ce que je T'ai apporté.",
+    when: "Avant de dormir",
+    source: "Dua Al-Jabbar", topic: "sommeil" },
 
   // ─── Connaissance ──────────────────────────────────────────────────────────
   { id: "du-c01", arabic: "رَبِّ زِدْنِي عِلْمًا",
@@ -974,6 +1010,10 @@ export const DUA_COLLECTION: DuaEntry[] = [
     french: "Ô Allah, aide-moi à Te rendre grâce, à Te rappeler et à T'adorer de la meilleure façon.",
     when: "Dua du Prophète ﷺ recommandée après chaque prière",
     source: "Hisn al-Muslim · Abu Dawud & An-Nasa'i", topic: "occasions" },
+  { id: "du-occ05", arabic: "يَقُولُ الشَّعْرَاوِيُّ: إِذَا تَمَنَّيْتَ شَيْئًا مِنَ اللَّهِ فَاسْجُدْ وَقُلْ لَهُ: رَبِّ إِنِّي أَحْبَبْتُ شَيْئًا فَأَرِنِي عَجَائِبَ قُدْرَتِكَ فِيمَا أَحْبَبْتُ",
+    french: "Cheikh Sha'râwî dit : Si tu désires quelque chose d'Allah, prosterne-toi devant Lui et dis : « Ô Seigneur, j'ai aimé quelque chose — montre-moi les merveilles de Ta puissance sur ce que j'aime. »",
+    when: "Quand on désire ardemment quelque chose",
+    source: "Cheikh Muhammad Mutawallî al-Sha'râwî", topic: "occasions" },
 
   // ─── Compléments Matin ────────────────────────────────────────────────────
   { id: "du-m10", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",

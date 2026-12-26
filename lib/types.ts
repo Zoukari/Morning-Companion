@@ -16,6 +16,9 @@ export type DayData = {
   travelAdhkarIndex: number;
   travelAdhkarRepCounts: Record<string, number>;
   travelAdhkarCompleted: boolean;
+  mesDuasIndex: number;
+  mesDuasRepCounts: Record<string, number>;
+  mesDuasCompleted: boolean;
   prayers: { fajr: PrayerState; dhuhr: PrayerState; asr: PrayerState; maghrib: PrayerState; isha: PrayerState };
   routineChecks: Record<string, boolean>;
   routineCompleted: boolean;
@@ -59,6 +62,7 @@ export const defaultDay = (): DayData => ({
   qiyamAdhkarIndex: 0, qiyamAdhkarRepCounts: {}, qiyamAdhkarCompleted: false,
   iftarAdhkarIndex: 0, iftarAdhkarRepCounts: {}, iftarAdhkarCompleted: false,
   travelAdhkarIndex: 0, travelAdhkarRepCounts: {}, travelAdhkarCompleted: false,
+  mesDuasIndex: 0, mesDuasRepCounts: {}, mesDuasCompleted: false,
   prayers: defaultPrayers(),
   routineChecks: {}, routineCompleted: false,
   dailyGoal: "", reflection: null,

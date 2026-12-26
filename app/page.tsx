@@ -13,6 +13,7 @@ import QiyamAdhkar from "@/components/screens/QiyamAdhkar";
 import IftarAdhkar from "@/components/screens/IftarAdhkar";
 import TravelAdhkar from "@/components/screens/TravelAdhkar";
 import OccasionsMenu from "@/components/screens/OccasionsMenu";
+import MesDuasAdhkar from "@/components/screens/MesDuasAdhkar";
 import AdhkarComplete from "@/components/screens/AdhkarComplete";
 import Routine from "@/components/screens/Routine";
 import Goal from "@/components/screens/Goal";
@@ -22,7 +23,7 @@ import Dashboard from "@/components/screens/Dashboard";
 import SettingsScreen from "@/components/screens/Settings";
 
 type Screen =
-  | "home" | "adhkar" | "adhkarComplete" | "eveningAdhkar" | "qiyamAdhkar" | "iftarAdhkar" | "travelAdhkar" | "occasionsMenu" | "routine" | "goal"
+  | "home" | "adhkar" | "adhkarComplete" | "eveningAdhkar" | "qiyamAdhkar" | "iftarAdhkar" | "travelAdhkar" | "occasionsMenu" | "mesDuas" | "routine" | "goal"
   | "routineDone" | "alreadyDone" | "dashboard" | "reflection" | "settings";
 
 export default function Page() {
@@ -201,6 +202,7 @@ export default function Page() {
         onOpenIftarAdhkar={() => setScreen("iftarAdhkar")}
         onOpenTravelAdhkar={() => setScreen("travelAdhkar")}
         onOpenOccasionsAdhkar={() => setScreen("occasionsMenu")}
+        onOpenMesDuas={() => setScreen("mesDuas")}
         onReviewAdhkar={() => { setDay(d => ({ ...d, adhkarIndex: 0 })); setAdhkarReview(true); setScreen("adhkar"); }} setApp={setApp as any} setDay={setDay} />;
     case "adhkar":
       return <Adhkar day={day} setDay={setDay} soundOn={app.settings.soundCounter}
@@ -220,6 +222,9 @@ export default function Page() {
         onDone={() => setScreen("home")} onExit={() => setScreen("home")} />;
     case "occasionsMenu":
       return <OccasionsMenu onExit={() => setScreen("home")} />;
+    case "mesDuas":
+      return <MesDuasAdhkar day={day} setDay={setDay} soundOn={app.settings.soundCounter}
+        onDone={() => setScreen("home")} onExit={() => setScreen("home")} />;
     case "adhkarComplete":
       return <AdhkarComplete onContinue={() => setScreen("routine")} />;
     case "routine":

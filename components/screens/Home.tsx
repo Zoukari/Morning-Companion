@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { useEffect, useState } from "react";
-import { Settings as SettingsIcon, Check, ArrowRight, BarChart3, Moon, BookOpen, Star, Sunset, Plane, Sparkles, Globe } from "lucide-react";
+import { Settings as SettingsIcon, Check, ArrowRight, BarChart3, Moon, BookOpen, Star, Sunset, Plane, Sparkles, Globe, Heart } from "lucide-react";
 import { AppData, DayData } from "@/lib/types";
 import { ADHKAR, EVENING_ADHKAR, QIYAM_ADHKAR, IFTAR_ADHKAR, TRAVEL_ADHKAR, QUOTES, ENCOURAGEMENTS } from "@/lib/data";
 import { t, Lang } from "@/lib/i18n";
@@ -10,12 +10,12 @@ import { AtmosphereBackground, ProgressBar, TopBar } from "../ui";
 import PrayerTracker from "../PrayerTracker";
 
 export default function Home({
-  app, day, now, onStart, onOpenDashboard, onOpenSettings, onOpenEveningAdhkar, onOpenQiyamAdhkar, onOpenIftarAdhkar, onOpenTravelAdhkar, onOpenOccasionsAdhkar, onReviewAdhkar, setApp, setDay,
+  app, day, now, onStart, onOpenDashboard, onOpenSettings, onOpenEveningAdhkar, onOpenQiyamAdhkar, onOpenIftarAdhkar, onOpenTravelAdhkar, onOpenOccasionsAdhkar, onOpenMesDuas, onReviewAdhkar, setApp, setDay,
 }: {
   app: AppData; day: DayData; now: Date;
   onStart: () => void; onOpenDashboard: () => void; onOpenSettings: () => void;
   onOpenEveningAdhkar: () => void; onOpenQiyamAdhkar: () => void; onOpenIftarAdhkar: () => void;
-  onOpenTravelAdhkar: () => void; onOpenOccasionsAdhkar: () => void; onReviewAdhkar: () => void;
+  onOpenTravelAdhkar: () => void; onOpenOccasionsAdhkar: () => void; onOpenMesDuas: () => void; onReviewAdhkar: () => void;
   setApp: (updater: (a: AppData) => AppData) => void;
   setDay: (updater: (d: DayData) => DayData) => void;
 }) {
@@ -215,6 +215,15 @@ export default function Home({
         }}>
           <Sparkles size={15} color="#a78bfa" />
           {tr.btn_occasions}
+        </button>
+
+        <button onClick={onOpenMesDuas} className="mc-btn" style={{
+          marginTop: 10, width: "100%", padding: "13px", borderRadius: 16, border: "1px solid rgba(236,72,153,0.35)",
+          background: "rgba(236,72,153,0.10)", color: "var(--text)", fontSize: 13, cursor: "pointer",
+          display: "flex", alignItems: "center", justifyContent: "center", gap: 8, fontWeight: 500,
+        }}>
+          <Heart size={15} color="#ec4899" />
+          Mes Duas Personnelles
         </button>
 
         {!klikFixed && <KlikBadgeWrapper />}

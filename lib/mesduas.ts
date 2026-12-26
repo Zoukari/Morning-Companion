@@ -69,7 +69,7 @@ const SIT: Record<string, string> = {
   "vd-66": "Pour confier à Allah la personne que tu aimes.",
   "vd-67": "Pour le bonheur et la protection de celle que tu aimes.",
   "vd-68": "En sujud : demander la réconciliation et que vos cœurs soient un bien l'un pour l'autre.",
-  "vd-69": "Avant de parler en public, de plaider ou de passer un entretien.",
+  "vd-69": "Juste avant de prendre la parole : au tribunal, en entretien, en réunion, devant du monde.",
   "vd-43": "Après un péché, ou quand tu crains que tes fautes soient trop lourdes.",
 };
 

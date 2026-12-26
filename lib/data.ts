@@ -1232,7 +1232,7 @@ export const DUA_COLLECTION: DuaEntry[] = [
 
   { id: "vd-69", arabic: "رَبِّ اشْرَحْ لِي صَدْرِي، وَيَسِّرْ لِي أَمْرِي، وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي، يَفْقَهُوا قَوْلِي",
     french: "Seigneur, ouvre-moi la poitrine, facilite-moi ma tâche, dénoue le nœud de ma langue afin qu'ils comprennent mes paroles.",
-    when: "Dua de Musa avant de parler · Avant une prise de parole, un entretien, une plaidoirie", source: "Coran 20:25-28 · ajoutée d'après ta description de la vidéo @f24.ls (aucun texte à l'écran, audio non lu)", topic: "connaissance" },
+    when: "Avant de parler (scène du tribunal) · Avant une prise de parole, un entretien, une plaidoirie", source: "Coran 20:25-28 · ajoutée d'après ta description de la vidéo @f24.ls (aucun texte à l'écran, audio non lu)", topic: "connaissance" },
 
   // ─── Compléments Matin ────────────────────────────────────────────────────
   { id: "du-m10", arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",

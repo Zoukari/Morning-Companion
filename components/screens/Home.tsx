@@ -106,7 +106,7 @@ export default function Home({
             meta={day.travelAdhkarCompleted ? "done" : `${TRAVEL_ADHKAR.length} invocations`} />
           <Book onClick={onOpenOccasionsAdhkar} emoji="🤲" ar="دَعَوَات" title={tr.btn_occasions.replace(/\s*\(.*?\)/, "")} meta="Toutes les rubriques" />
           <Book onClick={onOpenMesDuas} emoji="💛" ar="دُعَائِي" title="Mes duas" dark
-            meta={day.mesDuasCompleted ? "done" : `${MES_TOTAL} duas · 11 catégories`} />
+            meta={day.mesDuasCompleted ? "done" : `${MES_TOTAL} duas · 13 catégories`} />
         </div>
 
         <div key={quoteIdx} className="mc-fade-in mc-card mc-quote" style={{

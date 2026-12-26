@@ -20,7 +20,7 @@ const TOPIC_META: Record<string, { emoji: string; label: string }> = {
   janazah: { emoji: "🕊️", label: "Défunt" }, enfants: { emoji: "👶", label: "Enfants" },
   marche: { emoji: "🏪", label: "Marché" }, vendredi: { emoji: "📅", label: "Vendredi" },
   prophetes: { emoji: "🌙", label: "Duas des prophètes" }, besoin: { emoji: "🚪", label: "Portes fermées" },
-  occasions: { emoji: "✨", label: "Occasions" },
+  videos: { emoji: "🎬", label: "Duas des vidéos" }, occasions: { emoji: "✨", label: "Occasions" },
   adoration: { emoji: "🕯️", label: "Adoration" }, caractere: { emoji: "🌱", label: "Caractère" },
   coran: { emoji: "📖", label: "Coran" }, dhikr: { emoji: "📿", label: "Dhikr" },
   famille: { emoji: "🏠", label: "Famille" }, foi: { emoji: "🌸", label: "Foi" },
@@ -31,6 +31,7 @@ const TOPIC_META: Record<string, { emoji: string; label: string }> = {
   zuhd: { emoji: "🍃", label: "Détachement" }, mort: { emoji: "🕊️", label: "Mort" },
   purification: { emoji: "💧", label: "Purification" }, voisin: { emoji: "🏘️", label: "Voisin" },
   leadership: { emoji: "👑", label: "Responsabilité" }, ethique: { emoji: "⚖️", label: "Éthique" },
+  maison: { emoji: "🏠", label: "Maison" },
   "miséricorde": { emoji: "💗", label: "Miséricorde" },
 };
 const meta = (t: string) => TOPIC_META[t] ?? { emoji: "🤲", label: t.charAt(0).toUpperCase() + t.slice(1) };

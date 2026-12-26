@@ -20,7 +20,7 @@ const TOPIC_META: Record<string, { emoji: string; label: string }> = {
   janazah: { emoji: "🕊️", label: "Défunt" }, enfants: { emoji: "👶", label: "Enfants" },
   marche: { emoji: "🏪", label: "Marché" }, vendredi: { emoji: "📅", label: "Vendredi" },
   prophetes: { emoji: "🌙", label: "Duas des prophètes" }, besoin: { emoji: "🚪", label: "Portes fermées" },
-  videos: { emoji: "🎬", label: "Duas des vidéos" }, occasions: { emoji: "✨", label: "Occasions" },
+  occasions: { emoji: "✨", label: "Occasions" },
   adoration: { emoji: "🕯️", label: "Adoration" }, caractere: { emoji: "🌱", label: "Caractère" },
   coran: { emoji: "📖", label: "Coran" }, dhikr: { emoji: "📿", label: "Dhikr" },
   famille: { emoji: "🏠", label: "Famille" }, foi: { emoji: "🌸", label: "Foi" },
